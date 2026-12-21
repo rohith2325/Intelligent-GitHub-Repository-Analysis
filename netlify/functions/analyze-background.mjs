@@ -58,11 +58,25 @@ export default async (request) => {
             }
         );
 
+        const authText = await authResponse.text();
+
         if (!authResponse.ok) {
+            console.error("Supabase authentication failed:", authResponse.status, authText);
             throw new Error("User authentication expired. Please log in again.");
         }
 
-        const user = await authResponse.json();
+        let user;
+
+        try {
+            user = JSON.parse(authText);
+        } catch (error) {
+            console.error("Invalid Supabase user response:", authText);
+            throw new Error("Supabase returned an invalid authentication response.");
+        }
+
+        if (!user || !user.id) {
+            throw new Error("Supabase user information is missing.");
+        }
 
         if (user.id !== userId) {
             throw new Error("Analysis job authentication failed.");
