@@ -347,16 +347,26 @@ Use concise bullet points.
 Limit your response to approximately 200 words.
 Do not repeat Part 1.`
 ],
-            recruiter: [
-                `Explain the technologies demonstrated, project complexity, and architecture.
-Use only verified technologies and features.
-Do not infer the developer's skill level or make hiring decisions.`,
+        recruiter: [
+    `Write a complete recruiter-facing project overview.
 
-                `Explain testing and documentation evidence.
+Include these sections:
+1. Project Overview: Explain the project's purpose and real-world use.
+2. Technology Stack: Identify verified languages, frameworks, libraries, and tools.
+3. Architecture: Explain the application structure and how its major components interact.
+4. Project Complexity: Describe the technical work demonstrated, based only on repository evidence.
+5. Key Features: Explain the important implemented features.
+
+Use actual file names and repository evidence.
+Explain what is verified and what cannot be verified.
+Write approximately 250-300 words.
+Do not make hiring decisions or infer the developer's skill level.`,
+
+    `Explain testing and documentation evidence.
 Include 5 practical interview questions with expected-answer points.
 Distinguish verified evidence from missing evidence.
 Do not make hiring decisions.`
-            ]
+]
         };
 
         async function generateReportPart(role, part) {
@@ -404,7 +414,8 @@ ${JSON.stringify(evidence)}
                             model: "openai/gpt-oss-20b",
                             messages,
                             temperature: 0.2,
-                            max_completion_tokens: 1200,
+                            max_completion_tokens:
+                            role === "recruiter" && part === 1 ? 1800 : 1200,
                             reasoning_effort: "low",
                             include_reasoning: false
                         }),
