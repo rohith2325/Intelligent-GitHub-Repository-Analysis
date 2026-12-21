@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | RepoMind AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-logo">RepoMind<span> AI.</span></div>
+    <nav class="sidebar-menu">
+        <a href="dashboard.html" class="active"><i>⌂</i> Dashboard</a>
+        <a href="analyze.html"><i>⌕</i> Analyze Repository</a>
+        <a href="history.html"><i>◷</i> My History</a>
+        <a href="reports.html"><i>▤</i> My Reports</a>
+        <a href="settings.html"><i>⚙</i> Settings</a>
+    </nav>
+</aside>
+
+<header class="navbar">
+    <a href="dashboard.html" class="logo">RepoMind<span> AI.</span></a>
+    <div class="nav-actions">
+        <div id="userProfile" class="user-profile" hidden>
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userDisplayName">My Account</span>
+        </div>
+        <button id="loginBtn" class="auth-btn">Login</button>
+        <button id="signupBtn" class="nav-btn">Sign Up ↗</button>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="announcement">✦ AI-POWERED GITHUB INTELLIGENCE</div>
+
+            <h1>Your GitHub Projects,<br><span>Understood.</span></h1>
+
+            <p class="hero-description">
+                Turn any GitHub repository into actionable intelligence.
+                Understand projects, discover improvements and evaluate
+                technical skills — all in one place.
+            </p>
+
+            <a href="analyze.html" class="nav-btn">
+                Analyze a Repository ↗
+            </a>
+
+            <div class="hero-stats">
+                <div><h3>01</h3><p>One Repository</p></div>
+                <div><h3>03</h3><p>Perspectives</p></div>
+                <div><h3>∞</h3><p>Possibilities</p></div>
+            </div>
+        </div>
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span>THREE PERSPECTIVES. ONE PLATFORM.</span>
+            <h2>Intelligence for everyone.</h2>
+            <p>Different people. Different goals. One repository.</p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card student">
+                <div class="feature-icon">🎓</div>
+                <span class="card-number">01 / STUDENTS</span>
+                <h3>Understand your project.</h3>
+                <p>Explore project architecture, technologies, workflows and file structures.</p>
+            </article>
+
+            <article class="feature-card developer">
+                <div class="feature-icon">💻</div>
+                <span class="card-number">02 / DEVELOPERS</span>
+                <h3>Build something better.</h3>
+                <p>Discover technical limitations and improvement opportunities.</p>
+            </article>
+
+            <article class="feature-card recruiter">
+                <div class="feature-icon">💼</div>
+                <span class="card-number">03 / RECRUITERS</span>
+                <h3>Discover real potential.</h3>
+                <p>Understand technical work through repository-based evidence.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <a href="dashboard.html" class="logo">RepoMind<span> AI.</span></a>
+    <p>One Repository. Three Perspectives. Infinite Possibilities.</p>
+    <p class="copyright">RepoMind AI built with intelligence.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+
+</body>
+</html>

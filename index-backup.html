@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepoMind AI - GitHub Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        RepoMind<span> AI.</span>
+    </div>
+
+    <nav class="sidebar-menu">
+        <a href="#home" class="active">
+            <i>⌂</i> Dashboard
+        </a>
+        <a href="#analyzer">
+            <i>⌕</i> Analyze Repository
+        </a>
+        <a href="#history">
+            <i>◷</i> My History
+        </a>
+        <a href="#features">
+            <i>✦</i> Features
+        </a>
+        <a href="#how-it-works">
+            <i>⚙</i> How It Works
+        </a>
+    </nav>
+</aside>
+
+    <header class="navbar">
+        <a href="#" class="logo">RepoMind<span> AI.</span></a>
+
+        <div class="nav-actions">
+            <div id="userProfile" class="user-profile" hidden>
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userDisplayName">My Account</span>
+            </div>
+
+            <button id="loginBtn" class="auth-btn">Login</button>
+            <button id="signupBtn" class="nav-btn">Sign Up ↗</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="announcement">
+                    ✦ AI-POWERED GITHUB INTELLIGENCE
+                </div>
+
+                <h1>
+                    Your GitHub Projects,<br>
+                    <span>Understood.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Turn any GitHub repository into actionable intelligence.
+                    Understand projects, discover improvements and evaluate
+                    technical skills — all in one place.
+                </p>
+
+                <div class="analyzer-box" id="analyzer">
+
+                    <label for="repositorySearch">SEARCH GITHUB REPOSITORIES</label>
+
+                    <div class="input-group">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="repositorySearch"
+                            placeholder="Search by project name, language or topic..."
+                        >
+                        <button id="searchRepositoriesBtn">Search ↗</button>
+                    </div>
+
+                    <div id="repositorySearchResults" class="repository-search-results"></div>
+
+                    <div class="manual-repo-divider">
+                        <span>OR ANALYZE DIRECTLY</span>
+                    </div>
+
+                    <label for="repoUrl">PASTE YOUR GITHUB REPOSITORY URL</label>
+
+                    <div class="input-group">
+                        <span>⌘</span>
+                        <input
+                            type="url"
+                            id="repoUrl"
+                            placeholder="https://github.com/username/repository"
+                        >
+                        <button id="analyzeBtn">Analyze Project ↗</button>
+                    </div>
+
+                    <p id="statusMessage">
+                        <span>●</span> Currently supporting public GitHub repositories
+                    </p>
+
+                </div>                
+
+                <div class="hero-stats">
+                    <div>
+                        <h3>01</h3>
+                        <p>One Repository</p>
+                    </div>
+                    <div>
+                        <h3>03</h3>
+                        <p>Perspectives</p>
+                    </div>
+                    <div>
+                        <h3>∞</h3>
+                        <p>Possibilities</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glow glow-one"></div>
+            <div class="glow glow-two"></div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="section-heading">
+                <span>THREE PERSPECTIVES. ONE PLATFORM.</span>
+                <h2>Intelligence for everyone.</h2>
+                <p>Different people. Different goals. One repository.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature-card student">
+                    <div class="feature-icon">🎓</div>
+                    <span class="card-number">01 / STUDENTS</span>
+                    <h3>Understand your project.</h3>
+                    <p>
+                        Explore project architecture, technologies,
+                        workflows, file structures and detailed explanations.
+                    </p>
+                    <ul>
+                        <li>Architecture breakdown</li>
+                        <li>Technology explanations</li>
+                        <li>Project pros and cons</li>
+                        <li>Interview preparation</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card developer">
+                    <div class="feature-icon">💻</div>
+                    <span class="card-number">02 / DEVELOPERS</span>
+                    <h3>Build something better.</h3>
+                    <p>
+                        Discover technical limitations, improvement
+                        opportunities and potential next-generation features.
+                    </p>
+                    <ul>
+                        <li>Code quality insights</li>
+                        <li>Improvement suggestions</li>
+                        <li>Feature recommendations</li>
+                        <li>Performance insights</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card recruiter">
+                    <div class="feature-icon">💼</div>
+                    <span class="card-number">03 / RECRUITERS</span>
+                    <h3>Discover real potential.</h3>
+                    <p>
+                        Understand a candidate's technical work through
+                        repository-based project evidence.
+                    </p>
+                    <ul>
+                        <li>Technical assessment</li>
+                        <li>Skills demonstrated</li>
+                        <li>Project complexity</li>
+                        <li>Interview questions</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="results-section" id="results" hidden>
+            <div class="section-heading">
+                <span>YOUR REPOSITORY REPORT</span>
+                <h2 id="projectTitle">Project Analysis</h2>
+                <p id="projectDescription"></p>
+            </div>
+
+            <div class="repo-stats" id="repoStats"></div>
+
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-role="student">🎓 Students</button>
+                <button class="tab-btn" data-role="developer">💻 Developers</button>
+                <button class="tab-btn" data-role="recruiter">💼 Recruiters</button>
+            </div>
+
+            <div class="report-actions">
+            <button id="downloadReportBtn">
+                Download
+            </button>
+            </div>
+
+            <div class="dashboard-content" id="dashboardContent"></div>
+        </section>
+
+        <section class="history-section" id="history">
+            <div class="section-heading">
+                <span>YOUR SAVED WORK</span>
+                <h2>Analysis History.</h2>
+                <p>Revisit your previously analyzed GitHub repositories.</p>
+            </div>
+
+        <div class="history-toolbar">
+            <input
+                type="search"
+                id="historySearch"
+                placeholder="Search your repositories..."
+            >
+        </div>
+
+        <div id="historyContent">
+            <p>Login to view your saved analyses.</p>
+        </div>
+        </section>
+
+        <section class="how-it-works" id="how-it-works">
+            <div class="section-heading">
+                <span>SIMPLE. SMART. POWERFUL.</span>
+                <h2>How RepoMind works.</h2>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <span>01</span>
+                    <h3>Paste URL</h3>
+                    <p>Enter any supported public GitHub repository.</p>
+                </div>
+                <div class="step">
+                    <span>02</span>
+                    <h3>AI Analysis</h3>
+                    <p>Analyze project files, structure and technologies.</p>
+                </div>
+                <div class="step">
+                    <span>03</span>
+                    <h3>Get Insights</h3>
+                    <p>Explore reports designed for your role.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#" class="logo">RepoMind<span> AI.</span></a>
+        <p>One Repository. Three Perspectives. Infinite Possibilities.</p>
+        <p class="copyright">RepoMind AI built with intelligence.</p>
+    </footer>
+
+<!-- Supabase -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Authentication Modal -->
+    <div class="auth-modal" id="authModal" hidden>
+        <div class="auth-box">
+            <button id="closeAuth" class="auth-close">×</button>
+
+            <h2 id="authTitle">Welcome Back</h2>
+            <p id="authDescription">Sign in to your RepoMind AI account.</p>
+
+            <form id="authForm">
+                <input
+                    type="text"
+                    id="authName"
+                    placeholder="Full name"
+                    autocomplete="name"
+                    hidden
+                >
+
+                <input
+                    type="email"
+                    id="authEmail"
+                    placeholder="Email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="authPassword"
+                        placeholder="Password"
+                        autocomplete="current-password"
+                        minlength="8"
+                        required
+                    >
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="toggle-password"
+                        aria-label="Show password"
+                    >👁</button>
+                </div>
+
+                <button type="submit" id="authSubmit">Login</button>
+            </form>
+
+            <p id="authMessage" role="status"></p>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | RepoMind AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-logo">RepoMind<span> AI.</span></div>
+    <nav class="sidebar-menu">
+        <a href="dashboard.html"><i>⌂</i> Dashboard</a>
+        <a href="analyze.html"><i>⌕</i> Analyze Repository</a>
+        <a href="history.html"><i>◷</i> My History</a>
+        <a href="reports.html" class="active"><i>▤</i> My Reports</a>
+        <a href="settings.html"><i>⚙</i> Settings</a>
+    </nav>
+</aside>
+
+<header class="navbar">
+    <a href="dashboard.html" class="logo">RepoMind<span> AI.</span></a>
+    <div class="nav-actions">
+        <div id="userProfile" class="user-profile" hidden>
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userDisplayName">My Account</span>
+        </div>
+        <button id="loginBtn" class="auth-btn">Login</button>
+        <button id="signupBtn" class="nav-btn">Sign Up ↗</button>
+    </div>
+</header>
+
+<main>
+<section class="results-section" id="results" hidden>
+            <div class="section-heading">
+                <span>YOUR REPOSITORY REPORT</span>
+                <h2 id="projectTitle">Project Analysis</h2>
+                <p id="projectDescription"></p>
+            </div>
+
+            <div class="repo-stats" id="repoStats"></div>
+
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-role="student">🎓 Students</button>
+                <button class="tab-btn" data-role="developer">💻 Developers</button>
+                <button class="tab-btn" data-role="recruiter">💼 Recruiters</button>
+            </div>
+
+            <div class="report-actions">
+            <button id="downloadReportBtn">
+                Download
+            </button>
+            </div>
+
+            <div class="dashboard-content" id="dashboardContent"></div>
+        </section>
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span>THREE PERSPECTIVES. ONE PLATFORM.</span>
+            <h2>Intelligence for everyone.</h2>
+            <p>Different people. Different goals. One repository.</p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card student">
+                <div class="feature-icon">🎓</div>
+                <span class="card-number">01 / STUDENTS</span>
+                <h3>Understand your project.</h3>
+                <p>Explore project architecture, technologies, workflows and file structures.</p>
+            </article>
+
+            <article class="feature-card developer">
+                <div class="feature-icon">💻</div>
+                <span class="card-number">02 / DEVELOPERS</span>
+                <h3>Build something better.</h3>
+                <p>Discover technical limitations and improvement opportunities.</p>
+            </article>
+
+            <article class="feature-card recruiter">
+                <div class="feature-icon">💼</div>
+                <span class="card-number">03 / RECRUITERS</span>
+                <h3>Discover real potential.</h3>
+                <p>Understand technical work through repository-based evidence.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <a href="dashboard.html" class="logo">RepoMind<span> AI.</span></a>
+    <p>One Repository. Three Perspectives. Infinite Possibilities.</p>
+    <p class="copyright">RepoMind AI built with intelligence.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="reports.js"></script>
+</body>
+</html>

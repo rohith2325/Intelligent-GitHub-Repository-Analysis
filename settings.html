@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | RepoMind AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-logo">RepoMind<span> AI.</span></div>
+    <nav class="sidebar-menu">
+        <a href="dashboard.html"><i>⌂</i> Dashboard</a>
+        <a href="analyze.html"><i>⌕</i> Analyze Repository</a>
+        <a href="history.html"><i>◷</i> My History</a>
+        <a href="reports.html"><i>▤</i> My Reports</a>
+        <a href="settings.html" class="active"><i>⚙</i> Settings</a>
+    </nav>
+</aside>
+
+<header class="navbar">
+    <a href="dashboard.html" class="logo">RepoMind<span> AI.</span></a>
+    <div class="nav-actions">
+        <div id="userProfile" class="user-profile" hidden>
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userDisplayName">My Account</span>
+        </div>
+        <button id="loginBtn" class="auth-btn">Login</button>
+        <button id="signupBtn" class="nav-btn">Sign Up ↗</button>
+    </div>
+</header>
+
+<main>
+<section class="hero" id="settings">
+    <div class="hero-content">
+        <h1>Settings</h1>
+        <p>Manage your RepoMind AI account and preferences.</p>
+
+        <div class="analyzer-box settings-container">
+
+    <div class="settings-card">
+        <h2>Profile Settings</h2>
+        <p>Manage your personal account information.</p>
+
+        <label>Full Name</label>
+        <input type="text" id="settingsName" placeholder="Your name">
+
+        <label>Email Address</label>
+        <input type="email" id="settingsEmail" placeholder="Your email" disabled>
+        <button type="button" id="saveProfileBtn">Save Profile</button>
+    </div>
+
+<div class="settings-card">
+    <h2>Appearance</h2>
+    <p>Customize how RepoMind AI looks.</p>
+
+    <label for="settingsTheme">Theme</label>
+    <select id="settingsTheme">
+        <option value="dark">Dark Mode</option>
+        <option value="light">Light Mode</option>
+        <option value="system">System Theme</option>
+    </select>
+
+    <label for="settingsAccentColor">Accent Color</label>
+    <select id="settingsAccentColor">
+        <option value="red">Red (Default)</option>
+        <option value="blue">Blue</option>
+        <option value="purple">Purple</option>
+        <option value="green">Green</option>
+        <option value="orange">Orange</option>
+        <option value="pink">Pink</option>
+    </select>
+</div>
+
+    <div class="settings-card">
+        <h2>Account Security</h2>
+        <p>Manage your account security.</p>
+
+        <div class="password-field">
+            <input
+                type="password"
+                id="newPassword"
+                placeholder="Enter new password"
+            >
+
+            <button
+                type="button"
+                id="toggleNewPassword"
+                class="password-eye"
+                aria-label="Show password"
+            >
+                👁
+            </button>
+        </div>
+
+        <button type="button" id="changePasswordBtn">
+            Update Password
+        </button>
+    </div>
+
+    <div class="settings-card">
+        <h2>Account Actions</h2>
+        <p>Sign out of your RepoMind AI account.</p>
+
+        <button type="button" id="settingsSignOut">
+            Sign Out
+        </button>
+    </div>
+
+</div>
+    </div>
+</section>
+
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span>THREE PERSPECTIVES. ONE PLATFORM.</span>
+            <h2>Intelligence for everyone.</h2>
+            <p>Different people. Different goals. One repository.</p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card student">
+                <div class="feature-icon">🎓</div>
+                <span class="card-number">01 / STUDENTS</span>
+                <h3>Understand your project.</h3>
+                <p>Explore project architecture, technologies, workflows and file structures.</p>
+            </article>
+
+            <article class="feature-card developer">
+                <div class="feature-icon">💻</div>
+                <span class="card-number">02 / DEVELOPERS</span>
+                <h3>Build something better.</h3>
+                <p>Discover technical limitations and improvement opportunities.</p>
+            </article>
+
+            <article class="feature-card recruiter">
+                <div class="feature-icon">💼</div>
+                <span class="card-number">03 / RECRUITERS</span>
+                <h3>Discover real potential.</h3>
+                <p>Understand technical work through repository-based evidence.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <a href="dashboard.html" class="logo">RepoMind<span> AI.</span></a>
+    <p>One Repository. Three Perspectives. Infinite Possibilities.</p>
+    <p class="copyright">RepoMind AI built with intelligence.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>
