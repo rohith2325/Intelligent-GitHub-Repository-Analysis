@@ -435,11 +435,14 @@ ${JSON.stringify(evidence)}
                     ? retryAfter * 1000
                     : 15000;
 
-                if (delay > 60000) {
+                if (delay > 300000) {
                     throw new Error(
-                        "Groq rate limit is too high. Please try again later."
+                        "Groq rate limit requires a longer wait. Please try again later."
                     );
                 }
+
+                console.log(`Groq rate limited. Retrying in ${delay / 1000} seconds.`);
+                await new Promise(resolve => setTimeout(resolve, delay));
 
                 console.log(`Groq rate limited. Retrying in ${delay / 1000} seconds.`);
                 await new Promise(resolve => setTimeout(resolve, delay));
