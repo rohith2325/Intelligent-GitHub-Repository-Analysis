@@ -150,7 +150,7 @@ export default async (request) => {
                 readme = Buffer.from(
                     readmeData.content,
                     "base64"
-                ).toString("utf-8").slice(0, 4000);
+                ).toString("utf-8").slice(0, 1500);
             }
         }
 
@@ -208,7 +208,7 @@ export default async (request) => {
             .sort((a, b) =>
                 getFilePriority(a) - getFilePriority(b)
             )
-            .slice(0, 10);
+            .slice(0, 6);
 
         const sourceFiles = await Promise.all(
             candidates.map(async file => {
@@ -239,7 +239,7 @@ export default async (request) => {
                         content: Buffer.from(
                             data.content || "",
                             "base64"
-                        ).toString("utf-8").slice(0, 3500)
+                        ).toString("utf-8").slice(0, 1200)
                     };
                 } catch (error) {
                     console.error(
@@ -289,7 +289,7 @@ export default async (request) => {
             },
             languages,
             readme,
-            fileTree: files.slice(0, 60).map(file => file.path),
+            fileTree: files.slice(0, 35).map(file => file.path),
             fileSummary,
             sourceFiles: usableFiles
         };
@@ -404,7 +404,7 @@ ${JSON.stringify(evidence)}
                             model: "openai/gpt-oss-20b",
                             messages,
                             temperature: 0.2,
-                            max_completion_tokens: 4096,
+                            max_completion_tokens: 1200,
                             reasoning_effort: "low",
                             include_reasoning: false
                         }),
