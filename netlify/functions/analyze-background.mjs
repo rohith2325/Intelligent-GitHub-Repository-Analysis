@@ -8,6 +8,23 @@ export default async (request) => {
     const groqKey = process.env.GROQ_API_KEY?.trim();
     const githubToken = process.env.GITHUB_TOKEN;
 
+    async function readJsonResponse(response, service) {
+        const text = await response.text();
+
+        if (!text.trim()) {
+            throw new Error(
+                `${service} returned an empty response (HTTP ${response.status}).`
+            );
+        }
+
+        try {
+            return JSON.parse(text);
+        } catch {
+            console.error(`${service} returned invalid JSON:`, text.slice(0, 500));
+            throw new Error(`${service} returned an invalid JSON response.`);
+        }
+    }
+
     async function updateJob(values) {
         const response = await fetch(
             `${supabaseUrl}/rest/v1/analysis_jobs?id=eq.${jobId}&user_id=eq.${userId}`,
@@ -113,6 +130,14 @@ export default async (request) => {
             });
 
             if (!response.ok) {
+                const errorText = await response.text();
+
+                console.error(
+                    "GitHub API error:",
+                    response.status,
+                    errorText.slice(0, 500)
+                );
+
                 if (response.status === 404) {
                     throw new Error("Repository not found or is private.");
                 }
@@ -124,7 +149,7 @@ export default async (request) => {
                 throw new Error(`GitHub API error (${response.status}).`);
             }
 
-            return response.json();
+            return readJsonResponse(response, "GitHub API");
         }
 
         // Collect repository evidence.
@@ -144,7 +169,10 @@ export default async (request) => {
         let readme = "";
 
         if (readmeResponse.ok) {
-            const readmeData = await readmeResponse.json();
+            const readmeData = await readJsonResponse(
+            readmeResponse,
+            "GitHub README API"
+        );
 
             if (readmeData.content) {
                 readme = Buffer.from(
@@ -415,7 +443,9 @@ ${JSON.stringify(evidence)}
                             messages,
                             temperature: 0.2,
                             max_completion_tokens:
-                            role === "recruiter" && part === 1 ? 1800 : 1200,
+                                role === "recruiter" && part === 1 ? 1800 :
+                                role === "recruiter" && part === 2 ? 1600 :
+                                1200,
                             reasoning_effort: "low",
                             include_reasoning: false
                         }),
@@ -444,16 +474,17 @@ ${JSON.stringify(evidence)}
                 console.log(`Groq rate limited. Retrying in ${delay / 1000} seconds.`);
                 await new Promise(resolve => setTimeout(resolve, delay));
 
-                console.log(`Groq rate limited. Retrying in ${delay / 1000} seconds.`);
-                await new Promise(resolve => setTimeout(resolve, delay));
+
             }
 
             if (!groqResponse) {
                 throw new Error("Groq did not return a response.");
             }
 
-            const groqData = await groqResponse.json();
-
+            const groqData = await readJsonResponse(
+                groqResponse,
+                "Groq AI API"
+            );
             if (!groqResponse.ok) {
                 throw new Error(
                     groqData?.error?.message || "Groq request failed."
