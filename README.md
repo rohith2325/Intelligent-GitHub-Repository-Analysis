@@ -1,5 +1,11 @@
 RepoMind AI
 
+Live Demo: "Open RepoMind AI" (https://repomind-ai-faahh.netlify.app)
+
+GitHub Repository: "RepoMind AI" (https://github.com/rohith2325/RepoMind-AI)
+
+---
+
 RepoMind AI is a web application that helps developers understand GitHub repositories using AI.
 
 Instead of manually going through every file in a repository, users can submit a GitHub repository URL and get reports explaining the project from different perspectives.
