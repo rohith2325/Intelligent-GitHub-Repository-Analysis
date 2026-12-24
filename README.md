@@ -1,10 +1,8 @@
 Intelligent GitHub Repository Analysis
 
-Live Demo: "Open Intelligent GitHub Repository Analysis" (https://repomind-ai-faahh.netlify.app)
+Live Demo: "Open Intelligent GitHub Repository Analysis" (https://intelligent-github-repo-analysis.netlify.app)
 
-GitHub Repository: "Intelligent GitHub Repository Analysis" (https://github.com/rohith2325/RepoMind-AI)
-
----
+GitHub Repository: "Intelligent GitHub Repository Analysis" (https://github.com/rohith2325/Intelligent-GitHub-Repository-Analysis)
 
 Intelligent GitHub Repository Analysis is a web application that helps developers understand GitHub repositories using AI.
 
@@ -49,13 +47,13 @@ How It Works
 1. Create an account or log in.
 2. Search for a GitHub repository or enter its URL.
 3. Start the repository analysis.
-4. Intelligent GitHub Repository Analysis collects available repository information, including its README,       languages, file structure, and selected source files.
+4. Intelligent GitHub Repository Analysis collects available repository information, including its README, languages, file structure, and selected source files.
 5. Groq AI uses this information to generate reports.
 6. View, save, or download the generated reports.
 
 Run the Project Locally
 
-You will need:
+Requirements
 
 - Node.js
 - Git
@@ -67,11 +65,11 @@ Setup
 
 1. Clone the repository:
 
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/rohith2325/Intelligent-GitHub-Repository-Analysis.git
 
 2. Open the project folder:
 
-cd RepoMind-AI
+cd Intelligent-GitHub-Repository-Analysis
 
 3. Install Netlify CLI:
 
