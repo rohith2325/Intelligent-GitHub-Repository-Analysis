@@ -1299,7 +1299,7 @@ downloadReportBtn.addEventListener("click", () => {
         y += 7;
     });
 
-    pdf.save(`RepoMind-${reportType}-Report.pdf`);
+    pdf.save(`Intelligent-GitHub-Repository-Analysis-${reportType}-Report.pdf`);
 });
 
 // Search analysis history
