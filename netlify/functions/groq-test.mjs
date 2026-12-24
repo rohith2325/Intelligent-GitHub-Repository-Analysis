@@ -39,7 +39,7 @@ export default async (request) => {
                     messages: [
                         {
                             role: "user",
-                            content: "Reply with exactly: RepoMind AI Groq connection successful."
+                            content: "Reply with exactly: Intelligent GitHub Repository Analysis Groq connection successful."
                         }
                     ],
                     temperature: 0,

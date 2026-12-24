@@ -27,7 +27,7 @@ export default async (request) => {
                 body: JSON.stringify({
                     contents: [{
                         parts: [{
-                            text: "Reply with exactly: RepoMind AI connection successful!"
+                            text: "Reply with exactly: Intelligent GitHub Repository Analysis connection successful!"
                         }]
                     }]
                 })

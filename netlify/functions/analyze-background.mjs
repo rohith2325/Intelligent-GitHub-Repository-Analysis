@@ -407,7 +407,7 @@ Do not make hiring decisions.`
             const messages = [{
                 role: "user",
                 content: `
-You are RepoMind AI, an expert software repository analyzer.
+You are Intelligent GitHub Repository Analysis, an expert software repository analyzer.
 
 Analyze only the repository evidence supplied below.
 Never invent technologies, files, bugs, tests, or features.

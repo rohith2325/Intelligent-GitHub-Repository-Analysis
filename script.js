@@ -1,4 +1,4 @@
-// Apply saved RepoMind accent color
+// Apply saved Intelligent GitHub Repository Analysis accent color
 const repoMindAccentColors = {
     red: "#e50914",
     blue: "#2563eb",

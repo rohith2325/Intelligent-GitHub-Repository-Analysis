@@ -21,7 +21,7 @@
                     <button class="auth-close" id="closeAuth" type="button">&times;</button>
 
                     <h2 id="authTitle">Welcome Back</h2>
-                    <p id="authDescription">Login to your RepoMind AI account.</p>
+                    <p id="authDescription">Login to your Intelligent GitHub Repository Analysis account.</p>
 
                     <form id="authForm">
                         <input
@@ -160,8 +160,8 @@ if (toggleAuthPassword && authPassword) {
 
         authTitle.textContent = isSignup ? "Create Account" : "Welcome Back";
         authDescription.textContent = isSignup
-            ? "Create your RepoMind AI account."
-            : "Login to your RepoMind AI account.";
+            ? "Create your Intelligent GitHub Repository Analysis account."
+            : "Login to your Intelligent GitHub Repository Analysis account.";
 
         authName.hidden = !isSignup;
         authName.required = isSignup;

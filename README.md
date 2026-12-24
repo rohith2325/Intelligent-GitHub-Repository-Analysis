@@ -1,12 +1,12 @@
-RepoMind AI
+Intelligent GitHub Repository Analysis
 
-Live Demo: "Open RepoMind AI" (https://repomind-ai-faahh.netlify.app)
+Live Demo: "Open Intelligent GitHub Repository Analysis" (https://repomind-ai-faahh.netlify.app)
 
-GitHub Repository: "RepoMind AI" (https://github.com/rohith2325/RepoMind-AI)
+GitHub Repository: "Intelligent GitHub Repository Analysis" (https://github.com/rohith2325/RepoMind-AI)
 
 ---
 
-RepoMind AI is a web application that helps developers understand GitHub repositories using AI.
+Intelligent GitHub Repository Analysis is a web application that helps developers understand GitHub repositories using AI.
 
 Instead of manually going through every file in a repository, users can submit a GitHub repository URL and get reports explaining the project from different perspectives.
 
@@ -49,7 +49,7 @@ How It Works
 1. Create an account or log in.
 2. Search for a GitHub repository or enter its URL.
 3. Start the repository analysis.
-4. RepoMind AI collects available repository information, including its README,       languages, file structure, and selected source files.
+4. Intelligent GitHub Repository Analysis collects available repository information, including its README,       languages, file structure, and selected source files.
 5. Groq AI uses this information to generate reports.
 6. View, save, or download the generated reports.
 
@@ -100,7 +100,7 @@ Add the required environment variables in your Netlify site settings before depl
 
 Project Note
 
-RepoMind AI was built as a practical project to explore web development, backend functions, API integration, database authentication, and AI-powered repository analysis.
+Intelligent GitHub Repository Analysis was built as a practical project to explore web development, backend functions, API integration, database authentication, and AI-powered repository analysis.
 
 License
 

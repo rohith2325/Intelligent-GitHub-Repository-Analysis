@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const lines = pdf.splitTextToSize(content, 180);
 
         pdf.setFontSize(20);
-        pdf.text("RepoMind AI", 15, 20);
+        pdf.text("Intelligent GitHub Repository Analysis", 15, 20);
 
         pdf.setFontSize(14);
         pdf.text(projectTitle.textContent, 15, 32);
@@ -168,7 +168,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             y += 7;
         });
 
-        pdf.save(`RepoMind-${role}-Report.pdf`);
+        pdf.save(`Intelligent-GitHub-Repository-Analysis-${role}-Report.pdf`);
     });
 
     try {
